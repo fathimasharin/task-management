@@ -1,0 +1,47 @@
+:root{
+  --max-w: 900px;
+  --accent: #2b6cb0;
+  --muted: #666;
+}
+
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,Arial; margin:0; color:#111; background:#f7f9fb;}
+.container{max-width:var(--max-w); margin:20px auto; padding:0 16px;}
+
+.site-header{background:#fff; border-bottom:1px solid #eee;}
+.header-inner{display:flex; align-items:center; justify-content:space-between; padding:12px 16px;}
+.header-inner h1{margin:0; font-size:1.25rem;}
+.header-inner a{color:var(--accent); text-decoration:none;}
+
+.controls{display:flex; justify-content:space-between; gap:12px; margin-bottom:12px; align-items:center;}
+.filters button{margin-right:6px;}
+button{cursor:pointer; padding:8px 10px; border-radius:6px; border:1px solid #ddd; background:#fff;}
+button.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+button.muted{background:#f2f2f2}
+.task-form{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px;}
+.task-form input[type="text"], .task-form input[type="search"]{padding:8px; border-radius:6px; border:1px solid #ddd; min-width:160px; flex:1;}
+.inline{display:flex; align-items:center; gap:8px;}
+.form-actions{display:flex; gap:8px;}
+
+.task-list{display:grid; gap:10px;}
+.task-card{display:flex; justify-content:space-between; align-items:center; background:#fff; padding:10px; border-radius:8px; border:1px solid #eee;}
+.task-card.important{border-color:gold;}
+.task-card.completed{opacity:0.7; text-decoration:line-through;}
+.task-main{display:flex; align-items:flex-start; gap:10px; flex:1}
+.task-meta{flex:1}
+.task-title{font-weight:600; color:var(--accent); text-decoration:none;}
+.task-desc{font-size:0.9rem; color:var(--muted);}
+.task-small{font-size:0.8rem; color:var(--muted); margin-top:6px;}
+.task-actions{display:flex; gap:6px; margin-left:12px;}
+
+.empty{padding:18px; text-align:center; color:var(--muted); background:#fff; border-radius:8px;}
+
+.task-details{background:#fff; padding:16px; border-radius:8px;}
+.details-actions{display:flex; gap:8px; margin-top:12px;}
+
+/* Responsive */
+@media (max-width:700px){
+  .controls{flex-direction:column; align-items:stretch;}
+  .task-form{flex-direction:column; align-items:stretch;}
+  .task-actions{margin-top:8px}
+}
